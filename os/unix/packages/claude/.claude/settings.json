@@ -7,6 +7,15 @@
   "includeCoAuthoredBy": false,
   "permissions": {
     "deny": [
+      "Bash(gh api *merge*)",
+      "Bash(gh pr merge *)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(git stash drop *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
       "Read(**/*.key)",
       "Read(**/*.pem)",
       "Read(**/.env)",
@@ -105,5 +114,21 @@
   "skipDangerousModePermissionPrompt": true,
   "theme": "light-ansi",
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: the erickvasm, erickvasmu and yuresystems accounts on GitHub and every repo under them"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Deploying anything to production (Vercel --prod, Cloudflare production, DNS changes) needs an explicit request"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": false
+  }
 }

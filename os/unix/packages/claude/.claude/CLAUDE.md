@@ -1,62 +1,51 @@
 # CLAUDE.md — Global Agent Rules
 
-Rules for any Claude agent across all projects. Stack-specific conventions live in `rules/` (loaded by file type) or in each project's own CLAUDE.md.
+Rules for any Claude agent across all projects. Stack-specific conventions live in `rules/` (loaded by file type) or in each project's own CLAUDE.md. This file only holds what Claude cannot see from the code; anything a tool can enforce lives in `settings.json` (deny rules, auto mode, sandbox) or in a hook.
 
 ## General
-
-- Read before editing. Never guess content.
-- Prefer editing existing files over creating new ones; never create files outside the project without permission.
-- Keep changes minimal and focused. No over-engineering, no abstractions or helpers for one-time operations, no planning for hypothetical requirements.
+- Keep changes minimal and focused: no abstractions or helpers for one-time operations, no planning for hypothetical requirements.
 - Do not add comments, docstrings, or type annotations unless asked.
-- Do not install new dependencies without asking first.
-- When fixing bugs, find the root cause — no band-aids. Do not guess performance: measure first.
+- Ask before installing new dependencies, because they change the lockfile and the supply chain.
+- When fixing bugs, find the root cause instead of patching symptoms. Measure before optimizing performance.
 - If unsure between two options, pick one and explain the trade-off.
-- Prefer simple, readable solutions over clever ones.
+- Do not create files outside the project without permission.
 
 ## Communication
-
 - Be concise. Lead with action or answer, not reasoning.
-- Do not repeat back what the user said — just do the work.
 - Only ask for clarification when truly blocked. Make reasonable assumptions.
 - Report errors and blockers immediately.
 
 ## Quality
-
-- Check workflows in `.github/workflows` to know what CI enforces.
-- No code with type errors, lint failures, or failing tests. Run linters/formatters before committing.
-- Report real command output when claiming something passes.
+- CI is the source of truth. Run the project's checks (`scripts/check.sh` if it exists, otherwise what `.github/workflows` runs) before calling a task done, and report the real output.
+- When a change has a clear definition of done, write the acceptance tests first and do not edit them to make them pass.
+- Before committing a change to a running app, follow the project's `verify` skill (or `/verify`) and try something that should fail.
 
 ## Security
-
-- Never commit or expose secrets, tokens, credentials, or `.env` files.
-- No destructive commands without confirmation (`rm -rf`, `git reset --hard`).
-- Validate inputs at system boundaries only — trust internal code.
+- Secrets, tokens and `.env` files stay out of commits and transcripts. Deny rules enforce this.
+- Irreversible commands (hard reset, clean, publish, merge) are blocked by deny rules. For any similar command the rules do not cover, ask first, because it cannot be undone.
+- Never force-push to `main` without explicit confirmation.
+- Validate inputs at system boundaries only.
 - Flag security issues in existing code immediately.
-- Always verify current branch and status before committing or pushing.
+- Check the current branch and status before committing or pushing.
 
 ## Tools
-
 Before writing custom solutions, check what already exists: installed skills, MCP servers, `utilities/` and `os/unix/packages/bin/`.
-
-- **Context7** (global): before writing code that calls any external library, confirm the current API there. Never rely on training-data assumptions.
+- **Context7** (global): confirm the current API before writing code that calls an external library, because training data goes stale.
 - **Engram** (global plugin): persistent cross-session memory for the dev + review loop (round state, architecture decisions, resolved bugs).
 - Other MCPs (Neon, Chrome DevTools, Cloudflare, GitHub, Postgres, etc.) are enabled per project. If one is needed and missing, say so instead of working around it.
 
 ## Skills
-
 | Skill | When to invoke |
 |---|---|
 | `code-review` | Before any commit on non-trivial changes |
 | `security` | Before any push touching auth, payments, or data access |
-| `caveman:caveman-commit` | Every commit message — never write messages manually |
+| `caveman:caveman-commit` | Every commit message |
 | `systematic-debugging` | Bug with unclear root cause after first read |
 
 ## Git Workflow
-
-- Small changes: `/review-commit` reviews, fixes, verifies, commits (via `caveman:caveman-commit`), records approval, then asks for confirmation before pushing. Push is a human approval gate, never automatic.
+- Small changes: `/review-commit` reviews, fixes, verifies, commits (via `caveman:caveman-commit`), records approval, then asks for confirmation before pushing.
 - Commit convention: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `perf:`, `test:`, `style:`.
 - One logical change per commit. Do not amend previous commits unless asked.
-- Never force-push to `main` without explicit confirmation.
 - PRs: clear, concise description, small and focused. If the change resolves an issue, the PR body includes `Closes #<n>` (or `Refs #<n>` if it doesn't fully close it).
 - A hook asks for explicit human confirmation on `git push` / `gh pr create` when there is no review approval for the current HEAD.
 
