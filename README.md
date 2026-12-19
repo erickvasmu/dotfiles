@@ -32,7 +32,7 @@ Then follow the on-screen instructions. When it's done, check
 1. Install git
 2. Clone your dotfiles repository:
    ```bash
-   git clone https://github.com/erickvasm/dotfiles.git $HOME/.dotfiles
+   git clone https://github.com/erickvasmu/dotfiles.git $HOME/.dotfiles
   ```
 
 3. Go to your dotfiles folder:

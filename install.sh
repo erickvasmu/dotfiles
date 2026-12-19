@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO_URL="https://github.com/erickvasm/dotfiles.git"
+REPO_URL="https://github.com/erickvasmu/dotfiles.git"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
 
 info() { printf '\033[0;32m[INFO]\033[0m %s\n' "$1"; }
