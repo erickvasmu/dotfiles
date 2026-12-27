@@ -12,3 +12,5 @@
 # Custom
 *.no-commit.*
 **/.claude/settings.local.json
+
+**/.claude/.cc-writes/
