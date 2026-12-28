@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+      - uses: oven-sh/setup-bun@v2
+        if: ${{ hashFiles('bun.lock', 'bun.lockb') != '' }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: bash scripts/check.sh

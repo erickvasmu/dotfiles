@@ -2,3 +2,6 @@
 /.claude/ @erickvasmu
 /scripts/check.sh @erickvasmu
 /REVIEW.md @erickvasmu
+/package.json @erickvasmu
+/tsconfig.json @erickvasmu
+/tests/acceptance/ @erickvasmu

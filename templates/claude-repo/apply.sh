@@ -4,7 +4,7 @@ set -e
 src="$(cd "$(dirname "$0")" && pwd)"
 dst="${1:?usage: apply.sh /path/to/repo}"
 cd "$src"
-find . -type f ! -name apply.sh ! -name README.md | while read -r f; do
+find . -type f ! -name apply.sh ! -name migrate.sh ! -name README.md ! -name transform_claude_md.py | while read -r f; do
   f="${f#./}"
   if [ -e "$dst/$f" ]; then
     echo "keep   $f"
