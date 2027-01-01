@@ -178,10 +178,6 @@ defaults write -g NSUserKeyEquivalents '{
 # Remove apps from "Open at Login"
 osascript -e 'tell application "System Events" to delete login item "Warp"' 2>/dev/null
 
-# NOTE: JetBrains Toolbox autostart runs via macOS Background Task Management
-# (Ventura+), not a classic login item — no public API/CLI to toggle it.
-# Disable manually: System Settings > General > Login Items & Extensions >
-# Background App Activity > "JetBrains s.r.o."
 
 # Apply Changes                                                               #
 ###############################################################################

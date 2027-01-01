@@ -13,13 +13,8 @@
 - Descarga AdGuard [Enlace](https://adguard-dns.io/en/public-dns.html).
   - Ve a `Ajustes/General/Elementos de inicio de sesión/` y agrega Rectangle.
 
-- Abre JetBrains Toolbox:
-  - Inicia sesión.
-  - Habilita "generar scripts de shell en \~/bin".
-  - Instala IntelliJ.
-  - Instala WebStorm.
-
 - Abre IntelliJ:
+  - Inicia sesión.
   - Importa desde la cuenta de JetBrains.
   - Sincroniza los plugins.
 - Abre VS Code:

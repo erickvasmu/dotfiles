@@ -20,7 +20,7 @@ brew "engram"
 
 cask "orbstack"
 cask "google-chrome"
-cask "jetbrains-toolbox"
+cask "intellij-idea"
 cask "warp"
 cask "claude-code"
 cask "claude"
