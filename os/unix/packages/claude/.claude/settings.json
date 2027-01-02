@@ -61,7 +61,6 @@
   "enabledPlugins": {
     "vercel@claude-plugins-official": true,
     "warp@claude-code-warp": true,
-    "caveman@caveman": true,
     "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
@@ -69,12 +68,6 @@
       "source": {
         "source": "github",
         "repo": "warpdotdev/claude-code-warp"
-      }
-    },
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
       }
     },
     "ponytail": {
@@ -108,5 +101,6 @@
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true
-  }
+  },
+  "outputStyle": "Concise"
 }
