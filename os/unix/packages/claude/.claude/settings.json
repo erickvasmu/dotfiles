@@ -103,6 +103,5 @@
     "failIfUnavailable": true
   },
   "outputStyle": "Concise",
-  "viewMode": "focus",
-  "verbose": false
+  "viewMode": "focus"
 }
