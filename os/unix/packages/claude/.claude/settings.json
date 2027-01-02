@@ -102,5 +102,7 @@
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true
   },
-  "outputStyle": "Concise"
+  "outputStyle": "Concise",
+  "viewMode": "focus",
+  "verbose": false
 }
